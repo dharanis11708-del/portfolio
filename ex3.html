@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Personal Portfolio</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial;
+            background: #f4f4f9;
+            text-align: center;
+            color: #333;
+        }
+
+        header {
+            background: #222;
+            color: white;
+            padding: 20px;
+        }
+
+        header h2 {
+            color: #00bcd4;
+        }
+
+        nav {
+            background: #333;
+            padding: 20px;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            margin: 12px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        nav button:hover {
+            color: #00bcd4;
+        }
+
+        .home {
+            background: linear-gradient(135deg,#00bcd4,#3f51b5);
+            color: white;
+            padding: 70px 20px;
+            min-height: 80vh;
+        }
+
+        .home img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .home h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .home p {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background: white;
+            color: black;
+            padding: 12px 25px;
+            border: none;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            padding: 20px;
+        }
+
+        .certificate {
+            display: inline-block;
+            background: white;
+            padding: 15px 25px;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px #ccc;
+        }
+
+        .certificate a {
+            color: #3f51b5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>My Personal Portfolio</h2>
+</header>
+
+<nav>
+    <button onclick="openPage('Home')">Home</button>
+    <button onclick="openPage('About')">About</button>
+    <button onclick="openPage('Skills')">Skills</button>
+    <button onclick="openPage('Projects')">Projects</button>
+    <button onclick="openPage('Contact')">Contact</button>
+</nav>
+
+<div class="home">
+
+    <img src="me.jpg" alt="My Profile Photo">
+
+    <h1>Hello, I'm Dharani</h1>
+
+    <p>Welcome to My Personal Portfolio Website</p>
+
+    <button class="btn" onclick="openPage('About')">
+        Explore More
+    </button>
+
+</div>
+
+<footer>
+    <p>Copyright 2026 My Personal Portfolio</p>
+    <p>All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// Certificate PDF links
+var certificate1 = "certificate1.pdf";
+var certificate2 = "certificate2.pdf";
+var certificate3 = "C:\Users\IT DS LAB.DSM62\Desktop\dharani\me1.jpg";
+
+// Open pages in new tab
+function openPage(page) {
+
+    var pages = {
+
+        Home: `
+        <h1>Welcome to My Portfolio</h1>
+        <p>Hello! I am Dharani.</p>
+        `,
+
+        About: `
+        <h1>About Me</h1>
+
+        <h2>Personal Details</h2>
+        <p>Name: Dharani</p>
+        <p>Course: B.Tech Information Technology</p>
+        <p>Education: College Student</p>
+
+        <h2>Career Goal</h2>
+        <p>My goal is to become a successful IT professional.</p>
+
+        <h2>My Interests</h2>
+        <p>Web Development</p>
+        <p>Learning New Technologies</p>
+        <p>Computer Programming</p>
+        <p>Creative Designing</p>
+        <p>Artificial Intelligence</p>
+        `,
+
+        Skills: `
+        <h1>My Skills</h1>
+
+        <h2>Technical Skills</h2>
+        <p>HTML5</p>
+        <p>CSS3</p>
+        <p>JavaScript</p>
+        <p>Python</p>
+        <p>Java</p>
+        <p>C Programming</p>
+        <p>C++ Programming</p>
+        <p>SQL</p>
+        <p>DBMS</p>
+        <p>Web Designing</p>
+        <p>MS Office</p>
+        <p>Computer Fundamentals</p>
+
+        <h2>Personal Skills</h2>
+        <p>Communication Skills</p>
+        <p>Problem Solving</p>
+        <p>Teamwork</p>
+        <p>Time Management</p>
+        <p>Creative Thinking</p>
+        `,
+
+        Projects: `
+        <h1>My Projects</h1>
+
+        <h2>1. Personal Portfolio Website</h2>
+        <p>Created using HTML, CSS and JavaScript.</p>
+
+        <h2>2. Calculator</h2>
+        <p>A simple calculator using JavaScript.</p>
+
+        <h2>3. Login Page</h2>
+        <p>A responsive login page design.</p>
+
+        <h2>4. Student Management System</h2>
+        <p>Used to manage student information.</p>
+
+        <h2>5. Weather Website</h2>
+        <p>A website to display weather information.</p>
+
+        <h2>6. Online Shopping Website</h2>
+        <p>A simple shopping website design.</p>
+
+        <hr>
+
+        <h1>My Project Certificates</h1>
+
+        <div class="certificate">
+            <h3>Certificate 1</h3>
+            <p>Personal Portfolio Certificate</p>
+            <a href="${certificate1}" target="_blank">
+                View Certificate
+            </a>
+        </div>
+
+        <div class="certificate">
+            <h3>Certificate 2</h3>
+            <p>Web Development Certificate</p>
+            <a href="${certificate2}" target="_blank">
+                View Certificate
+            </a>
+        </div>
+
+        <div class="certificate">
+            <h3>Certificate 3</h3>
+            <p>Programming Certificate</p>
+            <a href="${certificate3}" target="_blank">
+                View Certificate
+            </a>
+        </div>
+        `,
+
+        Contact: `
+        <h1>Contact Me</h1>
+
+        <p>Name: Dharani</p>
+        <p>Email: dharani@gmail.com</p>
+
+        <br>
+
+        <form onsubmit="
+            event.preventDefault();
+            alert('Thank You! Message Submitted');
+            this.reset();
+        ">
+
+            <input type="text"
+            placeholder="Enter Your Name" required>
+
+            <br><br>
+
+            <input type="email"
+            placeholder="Enter Your Email" required>
+
+            <br><br>
+
+            <textarea
+            placeholder="Enter Your Message"
+            required></textarea>
+
+            <br><br>
+
+            <button type="submit">
+                Send Message
+            </button>
+
+        </form>
+        `
+
+    };
+
+    var newPage = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+
+        <title>${page}</title>
+
+        <style>
+
+            body {
+                font-family: Arial;
+                background: #f4f4f9;
+                text-align: center;
+                padding: 40px 20px;
+                color: #333;
+            }
+
+            h1 {
+                background: #222;
+                color: #00bcd4;
+                padding: 20px;
+                margin-bottom: 30px;
+            }
+
+            h2 {
+                color: #3f51b5;
+                margin-top: 25px;
+                margin-bottom: 10px;
+            }
+
+            p {
+                margin: 12px;
+                font-size: 18px;
+            }
+
+            input, textarea {
+                padding: 12px;
+                width: 250px;
+            }
+
+            button {
+                background: #3f51b5;
+                color: white;
+                padding: 12px 25px;
+                border: none;
+                cursor: pointer;
+            }
+
+            .certificate {
+                background: white;
+                padding: 20px;
+                margin: 15px auto;
+                max-width: 350px;
+                border-radius: 10px;
+                box-shadow: 0 3px 10px #ccc;
+            }
+
+            .certificate a {
+                color: blue;
+                font-weight: bold;
+            }
+
+        </style>
+
+    </head>
+
+    <body>
+
+        ${pages[page]}
+
+    </body>
+    </html>
+    `;
+
+    var blob = new Blob([newPage], {
+        type: "text/html"
+    });
+
+    var url = URL.createObjectURL(blob);
+
+    var link = document.createElement("a");
+
+    link.href = url;
+    link.target = "_blank";
+
+    link.click();
+
+}
+
+</script>
+
+</body>
+</html>
